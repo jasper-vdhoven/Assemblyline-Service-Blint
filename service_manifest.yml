@@ -1,0 +1,44 @@
+name: Blint
+version: $SERVICE_TAG
+description: Blint is a Binary Linter to check the security properties, and capabilities in your executables.
+
+accepts: executable/(windows|linux)/.*|executable/mach-o|android/apk
+rejects: emtpy|metadate/.*
+
+stage: CORE
+category: Static Analysis
+
+file_required: true
+timeout: 240
+disable_cache: false
+
+enabled: false
+is_external: false
+privileged: false
+
+heuristics:
+  - heur_id: 1
+    description: High severity item found in binary
+    filetype: "executable"
+    name: High severity item found in binary
+    score: 10
+  - heur_id: 3
+    description: Critical severity item found in binary
+    filetype: "executable"
+    name: Critical severity item found in binary
+    score: 25
+  - heur_id: 5
+    description: Binary capabilities
+    filetype: "executable"
+    name: Capabilities identified for the given binary
+    score: 10
+  - heur_id: 7
+    description: Medium Severity Item Found in Binary
+    filetype: "executable"
+    name: Medium Severity Item Found in Binary
+    score: 1
+
+docker_config:
+  image: ${REGISTRY}:$SERVICE_TAG
+  cpu_cores: 1
+  ram_mb: 2048
